@@ -75,6 +75,7 @@ footer nav{justify-content:center;margin-top:14px}
 .filtros{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
 .chip{padding:10px 20px;border-radius:999px;border:1px solid var(--linha);background:transparent;color:var(--muted);cursor:pointer;font-family:inherit;font-size:14px;letter-spacing:1.5px;text-transform:uppercase}
 .chip.sel{background:linear-gradient(135deg,var(--dourado2),var(--dourado));color:#1a1206;font-weight:bold;border:none}
+.chip:disabled,.chip.desabilitado{opacity:.35;cursor:not-allowed;text-decoration:line-through}
 .contagem{text-align:center;color:var(--muted);margin-bottom:26px}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .grade figure{border-radius:var(--raio);overflow:hidden;border:1px solid var(--linha);cursor:pointer;background:linear-gradient(135deg,#2a2013,#14100b);position:relative}
