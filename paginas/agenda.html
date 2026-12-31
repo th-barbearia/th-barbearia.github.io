@@ -22,7 +22,7 @@
 <section>
   <div class="wrap">
     <h2 class="titulo">Monte seu <em>pedido</em></h2>
-    <p class="sub">Escolha serviço, dia e período. A mensagem sai pronta para copiar e enviar.</p>
+    <p class="sub">Escolha serviço, dia e horário. Funcionamos das 10h às 20h, com horários de 1 em 1 hora. A mensagem sai pronta para copiar e enviar.</p>
 
     <div class="painel">
       <h3>Serviço</h3>
@@ -35,12 +35,10 @@
       <h3>Dia</h3>
       <div class="opcoes" data-dias></div>
 
-      <h3>Período</h3>
-      <div class="opcoes" data-periodos>
-        <button class="chip" data-periodo="manhã">Manhã</button>
-        <button class="chip" data-periodo="tarde">Tarde</button>
-        <button class="chip" data-periodo="noite">Noite</button>
-      </div>
+      <h3>Horário</h3>
+      <p class="sub" style="margin-bottom:12px">Das 10h às 20h — último horário às 19:00.</p>
+      <div class="opcoes" data-horarios></div>
+      <p class="aviso" data-aviso-horario aria-live="polite"></p>
 
       <label for="nome">Seu nome</label>
       <input type="text" id="nome" data-nome placeholder="Como podemos te chamar?" autocomplete="name">
