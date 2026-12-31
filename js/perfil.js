@@ -38,7 +38,8 @@
       var div = document.createElement('div');
       div.className = 'pedido';
       var titulo = document.createElement('strong');
-      titulo.textContent = p.servico + ' — ' + p.dia + ', pela ' + p.periodo;
+      var quando = p.horario ? ' às ' + p.horario : (p.periodo ? ', pela ' + p.periodo : '');
+      titulo.textContent = p.servico + ' — ' + p.dia + quando;
       div.appendChild(titulo);
       var detalhe = document.createElement('small');
       detalhe.textContent = p.mensagem || '';

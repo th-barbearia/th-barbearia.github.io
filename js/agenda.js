@@ -1,16 +1,19 @@
-// Th Barbearia — agendamento: serviço, dia, período, nome e mensagem pronta
+// Th Barbearia — agendamento: serviço, dia, horário (de 1 em 1 hora, das 10h às 20h), nome e mensagem pronta
 (function () {
   'use strict';
 
   var SERVICOS = { corte: 'corte', barba: 'barba', combo: 'corte + barba' };
-  var estado = { servico: '', dia: null, periodo: '' };
+  // Funcionamento das 10h às 20h: horários de início de 1 em 1 hora, último às 19:00
+  var HORARIOS = ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00'];
+  var estado = { servico: '', dia: null, horario: '' };
 
   var botoesServico = Array.prototype.slice.call(document.querySelectorAll('[data-servico]'));
   var caixaDias = document.querySelector('[data-dias]');
-  var botoesPeriodo = Array.prototype.slice.call(document.querySelectorAll('[data-periodo]'));
+  var caixaHorarios = document.querySelector('[data-horarios]');
   var campoNome = document.querySelector('[data-nome]');
   var campoMensagem = document.querySelector('[data-mensagem]');
   var aviso = document.querySelector('[data-aviso]');
+  var avisoHorario = document.querySelector('[data-aviso-horario]');
 
   function dizer(texto, tipo) {
     aviso.textContent = texto || '';
@@ -39,6 +42,50 @@
     return DIAS_SEMANA[data.getDay()] + ' (' + dd + '/' + mm + ')';
   }
 
+  // Horários de 1 em 1 hora; se o dia for hoje, os que já passaram ficam desabilitados
+  var botoesHorario = [];
+  HORARIOS.forEach(function (horario) {
+    var botao = document.createElement('button');
+    botao.className = 'chip';
+    botao.textContent = horario;
+    botao.setAttribute('data-horario', horario);
+    botao.addEventListener('click', function () {
+      if (botao.disabled) return;
+      estado.horario = horario;
+      selecionar(botoesHorario, botao);
+      atualizarMensagem();
+    });
+    caixaHorarios.appendChild(botao);
+    botoesHorario.push(botao);
+  });
+
+  function atualizarHorarios() {
+    var agora = new Date();
+    var ehHoje = estado.dia && estado.dia.deslocamento === 0;
+    var disponiveis = 0;
+    botoesHorario.forEach(function (botao) {
+      var horario = botao.getAttribute('data-horario');
+      var hora = parseInt(horario.split(':')[0], 10);
+      var passou = ehHoje && (hora < agora.getHours() ||
+        (hora === agora.getHours() && agora.getMinutes() > 0));
+      botao.disabled = !!passou;
+      botao.classList.toggle('desabilitado', !!passou);
+      if (passou) {
+        botao.classList.remove('sel');
+        if (estado.horario === horario) estado.horario = '';
+      } else {
+        disponiveis++;
+      }
+    });
+    if (ehHoje && disponiveis === 0) {
+      avisoHorario.textContent = 'Os horários de hoje já passaram. Escolha outro dia para agendar.';
+      avisoHorario.className = 'aviso erro';
+    } else {
+      avisoHorario.textContent = '';
+      avisoHorario.className = 'aviso';
+    }
+  }
+
   var botoesDia = [];
   for (var i = 0; i < 7; i++) {
     (function (deslocamento) {
@@ -48,8 +95,9 @@
       botao.className = 'chip';
       botao.textContent = rotuloDia(data, deslocamento);
       botao.addEventListener('click', function () {
-        estado.dia = { data: data, texto: textoDia(data, deslocamento) };
+        estado.dia = { data: data, deslocamento: deslocamento, texto: textoDia(data, deslocamento) };
         selecionar(botoesDia, botao);
+        atualizarHorarios();
         atualizarMensagem();
       });
       caixaDias.appendChild(botao);
@@ -64,13 +112,6 @@
       atualizarMensagem();
     });
   });
-  botoesPeriodo.forEach(function (botao) {
-    botao.addEventListener('click', function () {
-      estado.periodo = botao.getAttribute('data-periodo');
-      selecionar(botoesPeriodo, botao);
-      atualizarMensagem();
-    });
-  });
   campoNome.addEventListener('input', atualizarMensagem);
 
   function montarMensagem() {
@@ -79,7 +120,7 @@
     var pedido = 'Quero agendar';
     if (estado.servico) pedido += ' ' + SERVICOS[estado.servico];
     if (estado.dia) pedido += ' para ' + estado.dia.texto;
-    if (estado.periodo) pedido += ', de preferência pela ' + estado.periodo;
+    if (estado.horario) pedido += ' às ' + estado.horario;
     partes.push(pedido + '.');
     if (nome) partes.push('Meu nome é ' + nome + '.');
     partes.push('Pode confirmar o horário? Obrigado!');
@@ -128,15 +169,15 @@
   });
 
   document.querySelector('[data-salvar]').addEventListener('click', function () {
-    if (!estado.servico || !estado.dia || !estado.periodo) {
-      dizer('Escolha serviço, dia e período para salvar o pedido.', 'erro');
+    if (!estado.servico || !estado.dia || !estado.horario) {
+      dizer('Escolha serviço, dia e horário para salvar o pedido.', 'erro');
       return;
     }
     if (window.TH) {
       window.TH.salvarPedido({
         servico: SERVICOS[estado.servico],
         dia: estado.dia.texto,
-        periodo: estado.periodo,
+        horario: estado.horario,
         nome: campoNome.value.trim(),
         mensagem: campoMensagem.value,
         criadoEm: new Date().toISOString()
@@ -146,14 +187,16 @@
   });
 
   document.querySelector('[data-limpar]').addEventListener('click', function () {
-    estado = { servico: '', dia: null, periodo: '' };
-    [botoesServico, botoesDia, botoesPeriodo].forEach(function (lista) {
+    estado = { servico: '', dia: null, horario: '' };
+    [botoesServico, botoesDia, botoesHorario].forEach(function (lista) {
       lista.forEach(function (b) { b.classList.remove('sel'); });
     });
     campoNome.value = '';
+    atualizarHorarios();
     atualizarMensagem();
     dizer('Escolhas limpas.', 'ok');
   });
 
+  atualizarHorarios();
   atualizarMensagem();
 })();
