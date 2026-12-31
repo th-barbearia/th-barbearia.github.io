@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galeria — Th Barbearia</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="../index.html"><span class="th">TH</span><span class="nome">Th Barbearia</span></a>
+    <nav>
+      <a href="../index.html">Início</a>
+      <a href="galeria.html" class="ativo">Galeria</a>
+      <a href="agenda.html" class="agendar">Agendar</a>
+      <a href="perfil.html" class="perfil" data-perfil-link>Perfil</a>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2 class="titulo">Veja o <em>resultado</em></h2>
+    <p class="sub">Toque numa foto para ampliar.</p>
+
+    <div class="filtros" role="group" aria-label="Filtrar fotos">
+      <button class="chip sel" data-filtro="todas">Todas</button>
+      <button class="chip" data-filtro="corte">Corte</button>
+      <button class="chip" data-filtro="barba">Barba</button>
+      <button class="chip" data-filtro="casa">A casa</button>
+    </div>
+    <p class="contagem" data-contagem></p>
+
+    <div class="grade" data-grade>
+      <figure data-categoria="corte" data-legenda="Fade preciso">
+        <img onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1000&auto=format&fit=crop'" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1000&auto=format&fit=crop" alt="Fade preciso" loading="lazy">
+        <figcaption>Fade preciso</figcaption>
+      </figure>
+      <figure data-categoria="barba" data-legenda="Barba desenhada">
+        <img onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1000&auto=format&fit=crop'" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=1000&auto=format&fit=crop" alt="Barba desenhada" loading="lazy">
+        <figcaption>Barba desenhada</figcaption>
+      </figure>
+      <figure data-categoria="casa" data-legenda="A casa">
+        <img onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1000&auto=format&fit=crop'" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1000&auto=format&fit=crop" alt="Interior da barbearia" loading="lazy">
+        <figcaption>A casa</figcaption>
+      </figure>
+      <figure data-categoria="corte" data-legenda="Corte na tesoura">
+        <img onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1000&auto=format&fit=crop'" src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=1000&auto=format&fit=crop" alt="Corte na tesoura" loading="lazy">
+        <figcaption>Corte na tesoura</figcaption>
+      </figure>
+      <figure data-categoria="barba" data-legenda="Alinhamento fio a fio">
+        <img onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1000&auto=format&fit=crop'" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=1000&auto=format&fit=crop" alt="Alinhamento de barba fio a fio" loading="lazy">
+        <figcaption>Alinhamento fio a fio</figcaption>
+      </figure>
+      <figure data-categoria="casa" data-legenda="Cadeiras da casa">
+        <img onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1000&auto=format&fit=crop'" src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?q=80&w=1000&auto=format&fit=crop" alt="Cadeiras da barbearia" loading="lazy">
+        <figcaption>Cadeiras da casa</figcaption>
+      </figure>
+      <figure data-categoria="corte" data-legenda="Acabamento limpo">
+        <img onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1000&auto=format&fit=crop'" src="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?q=80&w=1000&auto=format&fit=crop" alt="Acabamento de corte" loading="lazy">
+        <figcaption>Acabamento limpo</figcaption>
+      </figure>
+    </div>
+
+    <div class="botoes" style="margin-top:40px">
+      <a class="btn ouro" href="agenda.html">Agendar horário</a>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <div class="caixa">
+    <img onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1000&auto=format&fit=crop'" data-lightbox-img src="" alt="">
+    <div class="legenda" data-lightbox-legenda></div>
+    <div class="contador" data-lightbox-contador></div>
+    <div class="controles">
+      <button class="btn" data-anterior aria-label="Foto anterior">← Anterior</button>
+      <button class="btn" data-fechar aria-label="Fechar foto">✕ Fechar foto</button>
+      <button class="btn" data-proxima aria-label="Próxima foto">Próxima →</button>
+    </div>
+    <div class="miniaturas" data-miniaturas></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="nome">Th Barbearia</div>
+    <nav>
+      <a href="../index.html">Início</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="agenda.html">Agendar</a>
+      <a href="perfil.html">Perfil</a>
+    </nav>
+    <p style="margin-top:16px">© <span data-ano></span> Th Barbearia</p>
+  </div>
+</footer>
+<script src="../js/principal.js"></script>
+<script src="../js/galeria.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfil — Th Barbearia</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="../index.html"><span class="th">TH</span><span class="nome">Th Barbearia</span></a>
+    <nav>
+      <a href="../index.html">Início</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="agenda.html" class="agendar">Agendar</a>
+      <a href="perfil.html" class="perfil ativo" data-perfil-link>Perfil</a>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2 class="titulo">Seu <em>perfil</em></h2>
+    <p class="sub">Crie sua conta só com nome e Gmail, sem senha.</p>
+
+    <div class="painel">
+      <!-- Criar conta / editar -->
+      <form data-form novalidate>
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" data-nome placeholder="Seu nome" autocomplete="name">
+        <label for="gmail">Gmail</label>
+        <input type="email" id="gmail" data-gmail placeholder="voce@gmail.com" autocomplete="email">
+        <div class="acoes">
+          <button type="submit" class="btn ouro" data-submit>Criar conta</button>
+          <button type="button" class="btn oculto" data-cancelar>Cancelar</button>
+        </div>
+        <p class="aviso" data-aviso aria-live="polite"></p>
+      </form>
+
+      <!-- Perfil ativo -->
+      <div data-perfil class="oculto">
+        <div class="perfil-topo">
+          <div class="avatar" data-avatar>TH</div>
+          <div class="nome-user" data-nome-user></div>
+          <div class="gmail" data-gmail-user></div>
+        </div>
+        <div class="acoes" style="justify-content:center">
+          <a class="btn ouro" href="agenda.html">Agendar horário</a>
+          <button class="btn" data-editar>Editar</button>
+          <button class="btn" data-sair>Sair</button>
+        </div>
+        <h3>Meus pedidos</h3>
+        <div data-pedidos></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="nome">Th Barbearia</div>
+    <nav>
+      <a href="../index.html">Início</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="agenda.html">Agendar</a>
+      <a href="perfil.html">Perfil</a>
+    </nav>
+    <p style="margin-top:16px">© <span data-ano></span> Th Barbearia</p>
+  </div>
+</footer>
+<script src="../js/principal.js"></script>
+<script src="../js/perfil.js"></script>
+</body>
+</html>
