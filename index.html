@@ -87,6 +87,33 @@ input{width:100%;padding:15px;border-radius:14px;border:1px solid var(--linha);b
 .pedido{border-top:1px solid var(--linha);padding:16px 0;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
 .pedido button{background:transparent;color:#ff9a8a;border:1px solid rgba(255,154,138,.5);border-radius:999px;padding:9px 14px;font-weight:800}
 .oculto{display:none!important}
+
+/* animação 3D automática */
+.hero{perspective:1100px}
+.hero .fundo{animation:cameraEntra 18s ease-in-out infinite alternate}
+@keyframes cameraEntra{from{transform:scale(1.08) translateY(0)}to{transform:scale(1.32) translateY(3%)}}
+.hero .dentro{transform-style:preserve-3d;animation:flutua3d 7s ease-in-out infinite}
+@keyframes flutua3d{0%,100%{transform:rotateX(2deg) rotateY(-2deg) translateY(0)}50%{transform:rotateX(-2deg) rotateY(2deg) translateY(-10px)}}
+h1.gigante{transform:translateZ(70px);text-shadow:0 4px 0 rgba(212,175,55,.35),0 10px 0 rgba(212,175,55,.18),0 24px 60px rgba(0,0,0,.85)}
+.script{background:linear-gradient(100deg,#a87f1f,#f3d97b 45%,#fff2bd 55%,#d4af37);-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilho 4s linear infinite;background-size:220% 100%}
+@keyframes brilho{to{background-position:-220% 0}}
+.palco3d{height:250px;display:grid;place-items:center;perspective:1000px;pointer-events:none;margin-top:8px}
+.anel3d{position:relative;width:150px;height:205px;transform-style:preserve-3d;animation:gira3d 14s linear infinite}
+@keyframes gira3d{from{transform:rotateX(-8deg) rotateY(0)}to{transform:rotateX(-8deg) rotateY(360deg)}}
+.cartao3d{position:absolute;inset:0;border-radius:18px;overflow:hidden;border:2px solid var(--dourado);box-shadow:0 24px 60px rgba(0,0,0,.75),0 0 34px rgba(212,175,55,.28);backface-visibility:hidden;background:#111}
+.cartao3d img{width:100%;height:100%;object-fit:cover;display:block}
+.cartao3d b{position:absolute;left:0;right:0;bottom:0;padding:26px 8px 10px;background:linear-gradient(transparent,rgba(0,0,0,.92));color:var(--dourado2);letter-spacing:.14em;font-size:13px}
+.cartao3d:nth-child(1){transform:rotateY(0) translateZ(190px)}
+.cartao3d:nth-child(2){transform:rotateY(120deg) translateZ(190px)}
+.cartao3d:nth-child(3){transform:rotateY(240deg) translateZ(190px)}
+@media(max-width:560px){.palco3d{height:225px}.anel3d{width:128px;height:178px}.cartao3d:nth-child(1){transform:rotateY(0) translateZ(152px)}.cartao3d:nth-child(2){transform:rotateY(120deg) translateZ(152px)}.cartao3d:nth-child(3){transform:rotateY(240deg) translateZ(152px)}}
+.particulas{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.particulas i{position:absolute;bottom:-12px;border-radius:50%;background:var(--dourado2);opacity:.75;animation:sobe linear infinite;box-shadow:0 0 12px var(--dourado)}
+@keyframes sobe{to{transform:translateY(-108svh) translateX(38px);opacity:0}}
+.cena img{animation:zoomCena 13s ease-in-out infinite alternate}
+@keyframes zoomCena{from{scale:1}to{scale:1.16}}
+.cena .texto{animation:flutua3d 8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.hero .fundo,.hero .dentro,.anel3d,.cena img,.cena .texto,.particulas i{animation:none}}
 </style>
 </head>
 <body>
@@ -102,6 +129,7 @@ input{width:100%;padding:15px;border-radius:14px;border:1px solid var(--linha);b
 <main id="pagina-inicio" class="pagina ativa">
   <section class="hero">
     <img class="fundo" id="hero-foto" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1600&auto=format&fit=crop" alt="Barbeiro fazendo corte de cabelo">
+    <div class="particulas" id="particulas" aria-hidden="true"></div>
     <div class="dentro" id="hero-texto">
       <div class="selo">DAS 10H ÀS 20H</div>
       <h1 class="gigante">TH<span class="linha2">BARBEARIA</span></h1>
@@ -109,6 +137,11 @@ input{width:100%;padding:15px;border-radius:14px;border:1px solid var(--linha);b
       <p>Corte, barba e o cuidado de sempre. Role para entrar — ou já reserve seu horário.</p>
       <p class="aviso oculto" id="aviso-feriado" style="font-weight:800">1º de janeiro fechado · voltamos dia 2, das 10h às 20h.</p>
       <button class="botao" data-ir="agendar">AGENDAR HORÁRIO</button>
+      <div class="palco3d" aria-hidden="true"><div class="anel3d">
+        <div class="cartao3d"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=700&auto=format&fit=crop" alt=""><b>CORTE</b></div>
+        <div class="cartao3d"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=700&auto=format&fit=crop" alt=""><b>BARBA</b></div>
+        <div class="cartao3d"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=700&auto=format&fit=crop" alt=""><b>CORTE + BARBA</b></div>
+      </div></div>
     </div>
   </section>
 
@@ -299,6 +332,18 @@ desenharServicos();desenharHorarios();desenharPedidos();resumo();
 if(hojeISO()<="2027-01-01")$("#aviso-feriado").classList.remove("oculto");
 var inicial=(location.hash||"").replace("#","");
 if(["inicio","galeria","agendar"].indexOf(inicial)>-1)ir(inicial);
+
+/* fundo automático: troca de cena sozinho */
+(function(){
+ var fotos=FOTOS,atual=0,fundo=$("#hero-foto");
+ if(!fundo)return;
+ setInterval(function(){atual=(atual+1)%fotos.length;fundo.src=fotos[atual]},6000);
+ var caixa=$("#particulas");
+ if(caixa){for(var i=0;i<26;i++){var s=document.createElement("i");var t=2+Math.random()*4;
+  s.style.left=(Math.random()*100)+"%";s.style.width=t+"px";s.style.height=t+"px";
+  s.style.animationDuration=(6+Math.random()*8)+"s";s.style.animationDelay=(-Math.random()*10)+"s";
+  caixa.appendChild(s)}}
+})();
 /* movimento ao rolar */
 var reduz=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(!reduz){
