@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Th Barbearia</title>
 <meta name="description" content="Th Barbearia — Corte, Barba e Corte + barba. Das 10h às 20h. Reserve seu horário.">
+<link rel="canonical" href="https://th-barbearia.github.io/">
+<meta property="og:title" content="Th Barbearia">
+<meta property="og:description" content="Corte, Barba e Corte + barba. Das 10h às 20h. Reserve seu horário.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://th-barbearia.github.io/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1200&auto=format&fit=crop">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' font-weight='900' fill='%23d4af37' text-anchor='middle'%3ETH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Great+Vibes&display=swap" rel="stylesheet">
@@ -100,6 +107,7 @@ input{width:100%;padding:15px;border-radius:14px;border:1px solid var(--linha);b
       <h1 class="gigante">TH<span class="linha2">BARBEARIA</span></h1>
       <div class="script">sua vez na cadeira</div>
       <p>Corte, barba e o cuidado de sempre. Role para entrar — ou já reserve seu horário.</p>
+      <p class="aviso oculto" id="aviso-feriado" style="font-weight:800">1º de janeiro fechado · voltamos dia 2, das 10h às 20h.</p>
       <button class="botao" data-ir="agendar">AGENDAR HORÁRIO</button>
     </div>
   </section>
@@ -198,7 +206,7 @@ document.querySelectorAll("[data-ir]").forEach(function(b){b.addEventListener("c
 document.querySelectorAll("[data-servico]").forEach(function(b){b.addEventListener("click",function(){escolherServico(b.dataset.servico);ir("agendar")})});
 /* galeria */
 var galeria=$("#galeria");
-FOTOS.concat(FOTOS).forEach(function(src,i){
+FOTOS.concat(FOTOS.map(function(s){return s.replace("w=1400","w=1400&crop=entropy")})).forEach(function(src,i){
  var b=document.createElement("button");b.setAttribute("aria-label","Ampliar foto "+(i+1));
  var img=document.createElement("img");img.src=src;img.alt="Foto da Th Barbearia";img.loading="lazy";
  b.appendChild(img);b.addEventListener("click",function(){$("#foto-grande").src=src;$("#ampliar").classList.add("aberta")});
@@ -288,6 +296,7 @@ $("#copiar").addEventListener("click",function(){
  else msg.textContent=ultimaMensagem;
 });
 desenharServicos();desenharHorarios();desenharPedidos();resumo();
+if(hojeISO()<="2027-01-01")$("#aviso-feriado").classList.remove("oculto");
 var inicial=(location.hash||"").replace("#","");
 if(["inicio","galeria","agendar"].indexOf(inicial)>-1)ir(inicial);
 /* movimento ao rolar */
