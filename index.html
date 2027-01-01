@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' font-weight='900' fill='%23d4af37' text-anchor='middle'%3ETH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Cinzel:wght@600;800&family=Great+Vibes&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--preto:#0a0a0a;--preto2:#141414;--dourado:#d4af37;--dourado2:#f3d97b;--branco:#f7f2e7;--cinza:#b9b2a4;--linha:rgba(212,175,55,.35)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--preto);color:var(--branco);font-family:Archivo,Arial,sans-serif;overflow-x:hidden}
@@ -114,9 +114,37 @@ h1.gigante{transform:translateZ(70px);text-shadow:0 4px 0 rgba(212,175,55,.35),0
 @keyframes zoomCena{from{scale:1}to{scale:1.16}}
 .cena .texto{animation:flutua3d 8s ease-in-out infinite}
 
+
+/* cena 3D igual à referência: câmera voa pelas fotos ao rolar, efeitos ambientes automáticos */
+#cena3d{position:fixed;inset:0;z-index:0;pointer-events:none;display:none}
+body.na-inicio #cena3d{display:block}
+body.na-inicio{background:#070605}
+#pagina-inicio{position:relative;z-index:1}
+.filme{position:fixed;inset:0;z-index:2;pointer-events:none;display:none;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.72) 100%)}
+body.na-inicio .filme{display:block}
+.filme::after{content:"";position:absolute;inset:0;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");animation:grao .45s steps(3) infinite}
+@keyframes grao{0%{transform:translate(0,0)}33%{transform:translate(-18px,10px)}66%{transform:translate(14px,-12px)}100%{transform:translate(0,0)}}
+.varredura{position:fixed;left:0;right:0;top:-4px;height:2px;z-index:3;pointer-events:none;display:none;background:linear-gradient(90deg,transparent,rgba(212,175,55,.85),transparent);box-shadow:0 0 22px rgba(212,175,55,.8);animation:varre 7s linear infinite}
+body.na-inicio .varredura{display:block}
+@keyframes varre{from{top:-4px}to{top:102svh}}
+#liga3d{position:fixed;right:12px;top:76px;z-index:60;background:rgba(0,0,0,.68);color:var(--dourado2);border:1px solid var(--linha);border-radius:999px;padding:9px 13px;font-weight:900;font-size:11px;letter-spacing:.14em;display:none}
+body.na-inicio #liga3d{display:block}
+.cena3d-secao{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:center;padding:110px 22px 70px;max-width:1120px;margin:auto}
+.cena3d-secao .numero{letter-spacing:.42em;color:var(--dourado);font-weight:900;font-size:13px}
+.cena3d-secao h1,.cena3d-secao h2{font-family:Cinzel,serif;font-size:clamp(54px,13vw,132px);line-height:.95;margin:12px 0;color:var(--dourado2);text-shadow:0 0 34px rgba(212,175,55,.35),0 18px 60px rgba(0,0,0,.85)}
+.cena3d-secao p{font-family:Manrope,Archivo,sans-serif;font-size:clamp(17px,4vw,21px);line-height:1.55;max-width:560px;color:#f3ead6;text-shadow:0 2px 18px #000}
+.cena3d-secao .acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.role{margin-top:44px;letter-spacing:.38em;font-size:12px;font-weight:900;color:var(--dourado2);animation:flutuaRole 3.2s ease-in-out infinite}
+@keyframes flutuaRole{0%,100%{transform:translateY(0);opacity:.75}50%{transform:translateY(10px);opacity:1}}
+.hotspot{position:absolute;right:12%;top:42%;width:22px;height:22px;border-radius:50%;border:2px solid var(--dourado2);background:rgba(212,175,55,.35);box-shadow:0 0 0 0 rgba(212,175,55,.55);animation:pulsa 1.8s ease-out infinite;z-index:4}
+@keyframes pulsa{70%{box-shadow:0 0 0 24px rgba(212,175,55,0)}100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}}
+.fundo-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:-1}
+body.sem3d .fundo-fallback{opacity:.7}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
-<body>
+<body class="na-inicio">
+<canvas id="cena3d" aria-hidden="true"></canvas><div class="filme" aria-hidden="true"></div><div class="varredura" aria-hidden="true"></div><button id="liga3d">ANIMAÇÃO 3D: LIGADA</button>
 <header>
   <button class="marca" data-ir="inicio">Th <span>Barbearia</span></button>
   <nav aria-label="Menu">
@@ -127,61 +155,50 @@ h1.gigante{transform:translateZ(70px);text-shadow:0 4px 0 rgba(212,175,55,.35),0
 </header>
 
 <main id="pagina-inicio" class="pagina ativa">
-  <section class="hero">
-    <img class="fundo" id="hero-foto" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1600&auto=format&fit=crop" alt="Barbeiro fazendo corte de cabelo">
-    <div class="particulas" id="particulas" aria-hidden="true"></div>
-    <div class="dentro" id="hero-texto">
-      <div class="selo">DAS 10H ÀS 20H</div>
-      <h1 class="gigante">TH<span class="linha2">BARBEARIA</span></h1>
-      <div class="script">sua vez na cadeira</div>
-      <div class="palco3d" aria-hidden="true"><div class="anel3d">
-        <div class="cartao3d"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=700&auto=format&fit=crop" alt=""><b>CORTE</b></div>
-        <div class="cartao3d"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=700&auto=format&fit=crop" alt=""><b>BARBA</b></div>
-        <div class="cartao3d"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=700&auto=format&fit=crop" alt=""><b>CORTE + BARBA</b></div>
-      </div></div>
-
-      <p>Corte, barba e o cuidado de sempre. Role para entrar — ou já reserve seu horário.</p>
-      <p class="aviso oculto" id="aviso-feriado" style="font-weight:800">1º de janeiro fechado · voltamos dia 2, das 10h às 20h.</p>
-      <button class="botao" data-ir="agendar">AGENDAR HORÁRIO</button>
-    </div>
+  <section class="cena3d-secao">
+    <img class="fundo-fallback" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1400&auto=format&fit=crop" alt="">
+    <div class="selo">DAS 10H ÀS 20H</div>
+    <h1>Th Barbearia</h1>
+    <div class="script">sua vez na cadeira</div>
+    <p>Corte, barba e o cuidado de sempre. Role para entrar — ou já reserve seu horário.</p>
+    <p class="aviso oculto" id="aviso-feriado" style="font-weight:800">1º de janeiro fechado · voltamos dia 2, das 10h às 20h.</p>
+    <div class="acoes"><button class="botao" data-ir="agendar">AGENDAR HORÁRIO</button><button class="botao secundario" data-ir="galeria">GALERIA</button></div>
+    <div class="role">ROLE PARA ENTRAR ↓</div>
   </section>
-
-  <div class="faixa" aria-hidden="true"><div>TH BARBEARIA ✦ CORTE ✦ BARBA ✦ CORTE + BARBA ✦ DAS 10H ÀS 20H ✦&nbsp;TH BARBEARIA ✦ CORTE ✦ BARBA ✦ CORTE + BARBA ✦ DAS 10H ÀS 20H ✦&nbsp;</div></div>
-
-  <section class="cena">
-    <img class="parallax" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1600&auto=format&fit=crop" alt="Corte de cabelo">
-    <div class="texto"><div class="script">precisão</div><h2>Corte</h2><p>Degradê, social ou freestyle: o corte pensado pro seu rosto e pro seu estilo, com acabamento limpo.</p><button class="botao" data-servico="Corte">Reservar corte</button></div>
+  <div class="faixa" aria-hidden="true"><div>CORTE ✦ BARBA ✦ CORTE + BARBA ✦ 10H ÀS 20H ✦&nbsp;CORTE ✦ BARBA ✦ CORTE + BARBA ✦ 10H ÀS 20H ✦&nbsp;</div></div>
+  <section class="cena3d-secao">
+    <img class="fundo-fallback" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1400&auto=format&fit=crop" alt="">
+    <button class="hotspot" data-servico="Corte" aria-label="Agendar Corte"></button>
+    <div class="numero">01</div><div class="script">precisão</div><h2>Corte</h2>
+    <p>Degradê, social ou freestyle: o corte pensado pro seu rosto e pro seu estilo, com acabamento limpo.</p>
+    <div class="acoes"><button class="botao" data-servico="Corte">Reservar corte</button></div>
   </section>
-
-  <section class="cena">
-    <img class="parallax" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=1600&auto=format&fit=crop" alt="Barbeiro alinhando a barba do cliente">
-    <div class="texto"><div class="script">desenho</div><h2>Barba</h2><p>Desenho e alinhamento fio a fio. Uma barba bem feita muda o rosto — e muda o seu dia.</p><button class="botao" data-servico="Barba">Reservar barba</button></div>
+  <section class="cena3d-secao">
+    <img class="fundo-fallback" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=1400&auto=format&fit=crop" alt="">
+    <button class="hotspot" data-servico="Barba" aria-label="Agendar Barba"></button>
+    <div class="numero">02</div><div class="script">desenho</div><h2>Barba</h2>
+    <p>Desenho e alinhamento fio a fio. Uma barba bem feita muda o rosto — e muda o seu dia.</p>
+    <div class="acoes"><button class="botao" data-servico="Barba">Reservar barba</button></div>
   </section>
-
-  <section class="cena">
-    <img class="parallax" src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=1600&auto=format&fit=crop" alt="Cliente recebendo corte e barba">
-    <div class="texto"><div class="script">completo</div><h2>Corte + barba</h2><p>O combo completo pra sair renovado: corte e barba na mesma visita, com o mesmo cuidado nos dois.</p><button class="botao" data-servico="Corte + barba">Reservar combo</button></div>
+  <section class="cena3d-secao">
+    <img class="fundo-fallback" src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=1400&auto=format&fit=crop" alt="">
+    <button class="hotspot" data-servico="Corte + barba" aria-label="Agendar Corte + barba"></button>
+    <div class="numero">03</div><div class="script">completo</div><h2>Corte + barba</h2>
+    <p>O combo completo pra sair renovado: corte e barba na mesma visita, com o mesmo cuidado nos dois.</p>
+    <div class="acoes"><button class="botao" data-servico="Corte + barba">Reservar combo</button></div>
   </section>
-
-  <section class="secao clara"><div class="miolo">
-    <div class="rotulo">A CASA</div>
-    <h2>Simples, direto<br>e bem feito.</h2>
+  <section class="cena3d-secao" id="fechamento3d">
+    <img class="fundo-fallback" src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=1400&auto=format&fit=crop&crop=entropy" alt="">
+    <div class="script">sua vez</div><h2>Seu horário<br>te espera</h2>
+    <p>Das 10h às 20h, de hora em hora. Escolha o serviço, o dia e o horário.</p>
+    <div class="acoes"><button class="botao" data-ir="agendar">AGENDAR HORÁRIO</button></div>
+  </section>
+  <section class="secao clara" style="position:relative;z-index:2"><div class="miolo">
+    <div class="rotulo">A CASA</div><h2>Simples, direto<br>e bem feito.</h2>
     <p class="grande">Antes da máquina, a gente conversa: o que você quer, o que combina com você e como manter em casa. Depois, tesoura, máquina e navalha trabalhando juntos, detalhe por detalhe, até o acabamento ficar do seu jeito.</p>
     <p class="grande"><strong>Funcionamos das 10h às 20h.</strong></p>
   </div></section>
-
-  <section class="secao">
-    <div class="rotulo">SERVIÇOS</div><h2>Escolha o seu</h2>
-    <article class="servico"><div><h3>Corte</h3><p>Degradê, social ou freestyle, com acabamento limpo.</p><button class="botao secundario" data-servico="Corte">Reservar corte</button></div><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1000&auto=format&fit=crop" alt="Corte de cabelo"></article>
-    <article class="servico"><div><h3>Barba</h3><p>Desenho e alinhamento fio a fio.</p><button class="botao secundario" data-servico="Barba">Reservar barba</button></div><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=1000&auto=format&fit=crop" alt="Barba alinhada"></article>
-    <article class="servico"><div><h3>Corte + barba</h3><p>Corte e barba na mesma visita.</p><button class="botao secundario" data-servico="Corte + barba">Reservar combo</button></div><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=1000&auto=format&fit=crop" alt="Corte e barba"></article>
-  </section>
-
-  <section class="final">
-    <div class="script">sua vez</div><h2>Sua vez<br>na cadeira</h2>
-    <button class="botao" data-ir="agendar">AGENDAR HORÁRIO</button>
-  </section>
-  <footer><strong>Th Barbearia</strong><span>Das 10h às 20h · Corte · Barba · Corte + barba</span></footer>
+  <footer style="position:relative;z-index:2;background:rgba(7,6,5,.92)"><strong>Th Barbearia</strong><span>Das 10h às 20h · Corte · Barba · Corte + barba</span></footer>
 </main>
 
 <main id="pagina-galeria" class="pagina">
@@ -233,7 +250,7 @@ function ir(pagina){
  document.querySelectorAll(".pagina").forEach(function(p){p.classList.remove("ativa")});
  $("#pagina-"+pagina).classList.add("ativa");
  document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("ativo",b.dataset.ir===pagina)});
- window.scrollTo({top:0,behavior:"instant"});
+ document.body.classList.toggle("na-inicio",pagina==="inicio");window.scrollTo({top:0,behavior:"instant"});
  if(location.hash!=="#"+pagina)history.replaceState(null,"","#"+pagina);
 }
 document.querySelectorAll("[data-ir]").forEach(function(b){b.addEventListener("click",function(){ir(b.dataset.ir)})});
@@ -370,6 +387,113 @@ if(!reduz){
   });
  },{passive:true});
 }
+
+/* ===== Cena 3D: câmera voa pelas fotos (rolagem + automática) ===== */
+(function(){
+ var canvas=document.getElementById("cena3d"),botao=document.getElementById("liga3d");
+ var ligado=true,auto=true,ultimaInteracao=0,direcao=1;
+ function falhar(){document.body.classList.add("sem3d");if(canvas)canvas.style.display="none"}
+ if(!window.THREE||!canvas){falhar();if(botao)botao.textContent="ANIMAÇÃO 3D: DESLIGADA";return}
+ var renderer;
+ try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:false})}catch(e){falhar();return}
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+ var cena=new THREE.Scene();cena.background=new THREE.Color(0x070605);
+ cena.fog=new THREE.FogExp2(0x070605,0.028);
+ var camera=new THREE.PerspectiveCamera(55,1,0.1,120);camera.position.set(0,0,7);
+ var fotos=[
+  "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1100&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1100&auto=format&fit=crop&crop=entropy",
+  "https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=1100&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=1100&auto=format&fit=crop&crop=entropy",
+  "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=1100&auto=format&fit=crop"
+ ];
+ var grupos=[],loader=new THREE.TextureLoader();loader.setCrossOrigin("anonymous");
+ fotos.forEach(function(src,i){
+  var g=new THREE.Group();
+  var x=i===0?0:(i%2? -1.7:1.7);
+  g.position.set(x,0,-i*14);g.rotation.y=i===0?0:(i%2?0.16:-0.16);
+  var moldura=new THREE.Mesh(new THREE.PlaneGeometry(5.35,6.85),
+    new THREE.MeshBasicMaterial({color:0xc9a24b}));
+  moldura.position.z=-0.06;g.add(moldura);
+  loader.load(src,function(tex){
+   var foto=new THREE.Mesh(new THREE.PlaneGeometry(5.1,6.6),
+     new THREE.MeshBasicMaterial({map:tex}));
+   g.add(foto);
+   var fundo=new THREE.Mesh(new THREE.PlaneGeometry(17.3,22.4),
+     new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:0.30}));
+   fundo.position.z=-3.2;g.add(fundo);
+  });
+  cena.add(g);grupos.push(g);
+ });
+ var aneis=[];
+ for(var a=0;a<4;a++){
+  var anel=new THREE.Mesh(new THREE.TorusGeometry(3.4+a*0.7,0.022,10,90),
+   new THREE.MeshBasicMaterial({color:0xd4af37,transparent:true,opacity:0.55}));
+  anel.position.set(a%2?2.6:-2.6,0.4,-8-a*13);anel.rotation.x=1.1;
+  cena.add(anel);aneis.push(anel);
+ }
+ var qtd=window.innerWidth<700?500:950,pos=new Float32Array(qtd*3);
+ for(var i=0;i<qtd;i++){pos[i*3]=(Math.random()-0.5)*16;pos[i*3+1]=(Math.random()-0.5)*10;pos[i*3+2]=6-Math.random()*66}
+ var geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
+ var poeira=new THREE.Points(geo,new THREE.PointsMaterial({color:0xf3d97b,size:0.045,transparent:true,opacity:0.85,blending:THREE.AdditiveBlending,depthWrite:false}));
+ cena.add(poeira);
+ function tamanho(){var w=window.innerWidth,hh=window.innerHeight;
+  renderer.setSize(w,hh,false);camera.aspect=w/hh;camera.updateProjectionMatrix()}
+ window.addEventListener("resize",tamanho);tamanho();
+ canvas.addEventListener("webglcontextlost",function(e){e.preventDefault();falhar()});
+ if(botao)botao.addEventListener("click",function(){
+  ligado=!ligado;auto=ligado;
+  botao.textContent=ligado?"ANIMAÇÃO 3D: LIGADA":"ANIMAÇÃO 3D: DESLIGADA";
+  canvas.style.display=ligado?"":"none";
+  document.body.classList.toggle("sem3d",!ligado);
+ });
+ ["wheel","touchstart","pointerdown","keydown"].forEach(function(ev){
+  window.addEventListener(ev,function(){ultimaInteracao=performance.now()},{passive:true});
+ });
+ var progresso=0,ponteiroX=0,ponteiroY=0,suaveX=0,suaveY=0,anterior=performance.now();
+ window.addEventListener("pointermove",function(e){
+  ponteiroX=(e.clientX/window.innerWidth-0.5)*2;
+  ponteiroY=(e.clientY/window.innerHeight-0.5)*2;
+ },{passive:true});
+ function alvoRolagem(){
+  var fim=document.getElementById("fechamento3d");
+  var limite=fim?(fim.offsetTop):(document.documentElement.scrollHeight-window.innerHeight);
+  if(limite<=0)return 0;
+  return Math.min(1,Math.max(0,window.scrollY/limite));
+ }
+ function quadro(agora){
+  requestAnimationFrame(quadro);
+  if(!ligado||!document.body.classList.contains("na-inicio")){anterior=agora;return}
+  var dt=Math.min(0.05,(agora-anterior)/1000);anterior=agora;
+  /* automática: avança sozinha; se a pessoa rolar/tocar, ela manda por 7s */
+  if(auto&&agora-ultimaInteracao>7000){
+   var limite=document.getElementById("fechamento3d");
+   var maxY=limite?limite.offsetTop:0;
+   if(maxY>0){
+    window.scrollTo(0,window.scrollY+direcao*dt*105);
+    if(window.scrollY>=maxY-4)direcao=-1;
+    if(window.scrollY<=4)direcao=1;
+   }
+  }
+  var alvo=alvoRolagem();
+  progresso+=(alvo-progresso)*(1-Math.exp(-dt*5));
+  suaveX+=(ponteiroX-suaveX)*(1-Math.exp(-dt*3));
+  suaveY+=(ponteiroY-suaveY)*(1-Math.exp(-dt*3));
+  var t=agora/1000;
+  camera.position.z=7-progresso*56;
+  camera.position.x=Math.sin(progresso*Math.PI*4)*0.85+suaveX*0.45;
+  camera.position.y=Math.sin(t*0.7)*0.08-suaveY*0.3;
+  camera.lookAt(camera.position.x*0.55,0,camera.position.z-10);
+  grupos.forEach(function(g,i){g.position.y=Math.sin(t*0.8+i*1.4)*0.07});
+  aneis.forEach(function(anel,i){
+   anel.rotation.z+=dt*0.08*(i%2?-1:1);
+   anel.rotation.x=1.1+Math.sin(t*0.5+i)*0.16;
+  });
+  poeira.rotation.y=t*0.012;
+  renderer.render(cena,camera);
+ }
+ requestAnimationFrame(quadro);
+})();
 </script>
 </body>
 </html>
