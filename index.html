@@ -26,7 +26,7 @@ nav{display:flex;gap:6px}
 nav button{background:rgba(0,0,0,.55);color:var(--branco);border:1px solid var(--linha);border-radius:999px;padding:9px 13px;font-weight:800;font-size:12px;letter-spacing:.12em}
 nav button.ativo{background:var(--dourado);color:#111;border-color:var(--dourado)}
 .pagina{display:none}.pagina.ativa{display:block}
-.hero{min-height:100svh;position:relative;display:grid;place-items:center;text-align:center;padding:110px 18px 70px;overflow:hidden}
+.hero{min-height:100svh;position:relative;display:grid;place-items:center;text-align:center;padding:96px 18px 44px;overflow:hidden}
 .hero img.fundo{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;opacity:.5;transform:scale(1.08);will-change:transform}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,transparent 0 28%,rgba(0,0,0,.72) 78%),linear-gradient(180deg,rgba(0,0,0,.55),transparent 35%,rgba(10,10,10,.96))}
 .hero .dentro{position:relative;z-index:2;will-change:transform,opacity}
@@ -97,7 +97,7 @@ input{width:100%;padding:15px;border-radius:14px;border:1px solid var(--linha);b
 h1.gigante{transform:translateZ(70px);text-shadow:0 4px 0 rgba(212,175,55,.35),0 10px 0 rgba(212,175,55,.18),0 24px 60px rgba(0,0,0,.85)}
 .script{background:linear-gradient(100deg,#a87f1f,#f3d97b 45%,#fff2bd 55%,#d4af37);-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilho 4s linear infinite;background-size:220% 100%}
 @keyframes brilho{to{background-position:-220% 0}}
-.palco3d{height:250px;display:grid;place-items:center;perspective:1000px;pointer-events:none;margin-top:8px}
+.palco3d{height:232px;display:grid;place-items:center;perspective:1000px;pointer-events:none;margin-top:8px}
 .anel3d{position:relative;width:150px;height:205px;transform-style:preserve-3d;animation:gira3d 14s linear infinite}
 @keyframes gira3d{from{transform:rotateX(-8deg) rotateY(0)}to{transform:rotateX(-8deg) rotateY(360deg)}}
 .cartao3d{position:absolute;inset:0;border-radius:18px;overflow:hidden;border:2px solid var(--dourado);box-shadow:0 24px 60px rgba(0,0,0,.75),0 0 34px rgba(212,175,55,.28);backface-visibility:hidden;background:#111}
@@ -113,7 +113,7 @@ h1.gigante{transform:translateZ(70px);text-shadow:0 4px 0 rgba(212,175,55,.35),0
 .cena img{animation:zoomCena 13s ease-in-out infinite alternate}
 @keyframes zoomCena{from{scale:1}to{scale:1.16}}
 .cena .texto{animation:flutua3d 8s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.hero .fundo,.hero .dentro,.anel3d,.cena img,.cena .texto,.particulas i{animation:none}}
+
 </style>
 </head>
 <body>
@@ -134,14 +134,15 @@ h1.gigante{transform:translateZ(70px);text-shadow:0 4px 0 rgba(212,175,55,.35),0
       <div class="selo">DAS 10H ÀS 20H</div>
       <h1 class="gigante">TH<span class="linha2">BARBEARIA</span></h1>
       <div class="script">sua vez na cadeira</div>
-      <p>Corte, barba e o cuidado de sempre. Role para entrar — ou já reserve seu horário.</p>
-      <p class="aviso oculto" id="aviso-feriado" style="font-weight:800">1º de janeiro fechado · voltamos dia 2, das 10h às 20h.</p>
-      <button class="botao" data-ir="agendar">AGENDAR HORÁRIO</button>
       <div class="palco3d" aria-hidden="true"><div class="anel3d">
         <div class="cartao3d"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=700&auto=format&fit=crop" alt=""><b>CORTE</b></div>
         <div class="cartao3d"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=700&auto=format&fit=crop" alt=""><b>BARBA</b></div>
         <div class="cartao3d"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=700&auto=format&fit=crop" alt=""><b>CORTE + BARBA</b></div>
       </div></div>
+
+      <p>Corte, barba e o cuidado de sempre. Role para entrar — ou já reserve seu horário.</p>
+      <p class="aviso oculto" id="aviso-feriado" style="font-weight:800">1º de janeiro fechado · voltamos dia 2, das 10h às 20h.</p>
+      <button class="botao" data-ir="agendar">AGENDAR HORÁRIO</button>
     </div>
   </section>
 
